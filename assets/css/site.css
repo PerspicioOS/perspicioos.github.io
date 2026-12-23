@@ -1,0 +1,185 @@
+/* Disposição da página. Cores e componentes ficam em perspicio-ui.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--text);
+  font: var(--font-body)/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="light"] body { background: #cfe6fb; }
+
+/* Área de trabalho: o papel de parede fica parado e as janelas passam por cima */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../wallpapers/perspicio-dark.webp") center / cover;
+}
+:root[data-theme="light"] .wallpaper { background-image: url("../wallpapers/perspicio-light.webp"); }
+
+main, .site-footer { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+/* Abertura */
+.hero { padding: 40px 0 48px; }
+.brand { display: flex; align-items: center; gap: 12px; margin: 0; font-size: var(--font-header); font-weight: 600; }
+.brand img { width: 40px; height: 40px; }
+.headline {
+  margin: 48px 0 18px;
+  font-size: clamp(38px, 5.2vw, 68px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.headline span { display: block; }
+.intro { max-width: 30em; margin: 0 0 26px; font-size: 18px; line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero .pill:not(.pill-primary) {
+  background: var(--window-bg);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+.hero .pill:not(.pill-primary):hover { background: var(--menu-bg); }
+
+.desk-section { padding-bottom: 72px; }
+
+/* Janela dos aplicativos */
+.apps-window { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+.app-panel { display: flex; flex-direction: column; min-width: 0; }
+.app-body { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 4px 18px 18px; }
+.app-head { display: flex; align-items: center; gap: 14px; }
+.app-head img { width: 56px; height: 56px; }
+.app-head p { flex: 1; max-width: 60ch; margin: 0; color: var(--subtext); }
+.app-head .pill { margin-left: auto; }
+.app-head strong { display: block; color: var(--text); font-size: var(--font-large); font-weight: 600; }
+.app-shot { flex: 1; display: grid; place-items: center; min-height: 440px; margin: 0; }
+.app-shot img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 440px;
+  box-shadow: 0 0 0 1px var(--border), 0 10px 30px rgb(0 0 0 / .22);
+}
+
+/* Janela do projeto */
+.project-window { max-width: 820px; margin-inline: auto; }
+.project-body { padding: 6px 28px 28px; }
+.project-body h2 { max-width: 16em; margin: 0 0 20px; font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.settings { margin: 0; padding: 0 18px; border-radius: var(--radius-menu); background: var(--field-bg); }
+.setting { display: grid; grid-template-columns: 160px 1fr; gap: 18px; padding: 16px 0; }
+.setting + .setting { border-top: 1px solid var(--border); }
+.setting dt { font-size: var(--font-large); font-weight: 600; }
+.setting dd { margin: 0; color: var(--subtext); }
+
+/* Janela maximizada, minimizada ou fechada */
+.window.is-maximized { width: calc(100vw - 48px); max-width: 1680px; margin-left: 50%; transform: translateX(-50%); }
+.window.is-maximized .app-shot { min-height: 560px; }
+.window.is-maximized .app-shot img { max-height: 560px; }
+.window[hidden], .reopen[hidden] { display: none; }
+.reopen { text-align: center; }
+.reopen .pill { background: var(--window-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+
+/* Download */
+.download-dialog { max-width: 440px; margin-inline: auto; padding: 32px 28px 28px; text-align: center; }
+.download-dialog img { width: 72px; height: 72px; }
+.download-dialog h2 { margin: 14px 0 2px; font-size: var(--font-header); font-weight: 600; line-height: 1.35; }
+.download-dialog p { margin: 0 0 14px; color: var(--subtext); }
+.download-dialog .version { margin-bottom: 14px; font-size: var(--font-small); }
+.download-dialog .pill { margin-top: 6px; }
+
+/* Rodapé */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 96px;
+  padding: 16px 20px;
+}
+.site-footer p { margin: 0; }
+.site-footer .muted { color: var(--subtext); font-size: var(--font-small); }
+
+/* Dock */
+.dock {
+  position: fixed;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  padding: 0 8px;
+  overflow: visible;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.dock nav { display: flex; gap: 4px; }
+.dock-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px 0 9px;
+  border-radius: var(--radius-item);
+  color: var(--text);
+  text-decoration: none;
+}
+.dock-item img { width: 26px; height: 26px; }
+.dock-item:hover { background: var(--hover); }
+.dock-item[aria-current="true"] { background: var(--hover); }
+/* Tarefa ativa: a linha no alto do item, como no painel do Plasma com o tema Perspicio */
+.dock-item[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -6px 10px auto;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--focus);
+}
+.dock-home { padding: 0 9px; }
+.dock-separator { width: 1px; height: 22px; margin: 0 4px; background: var(--border); }
+.dock .tool-button svg { width: 18px; height: 18px; }
+.dock-clock { padding: 0 8px 0 4px; font-size: var(--font-large); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .icon-moon, :root[data-theme="light"] .icon-sun { display: none; }
+
+@media (max-width: 860px) {
+  .apps-window { grid-template-columns: minmax(0, 1fr); }
+  .sidebar-items { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 0; }
+  .sidebar-item { flex-direction: column; gap: 6px; height: auto; padding: 10px 2px 8px; font-size: var(--font-small); }
+  .sidebar-item img { width: 40px; height: 40px; }
+  .app-shot, .window.is-maximized .app-shot { min-height: 0; }
+  .window-control[data-action="maximize"] { display: none; }
+}
+
+@media (max-width: 600px) {
+  main, .site-footer { width: calc(100% - 24px); }
+  .hero { padding: 24px 8px 40px; }
+  .headline { margin-top: 36px; }
+  .intro { font-size: 16px; }
+  .desk-section { padding-bottom: 48px; }
+  .app-head { flex-wrap: wrap; }
+  .app-head .pill { margin-left: 0; }
+  .app-head p { flex-basis: calc(100% - 70px); }
+  .project-body { padding: 4px 14px 14px; }
+  .settings { padding: 0 14px; }
+  .setting { grid-template-columns: 1fr; gap: 2px; }
+  .site-footer { margin-bottom: 92px; }
+  .dock { gap: 0; height: 60px; padding: 0 6px; }
+  .dock nav { gap: 0; }
+  .dock-item { flex-direction: column; justify-content: center; gap: 1px; height: 52px; padding: 0 8px; font-size: 11px; line-height: 1.3; }
+  .dock-item[aria-current="true"]::before { top: -4px; }
+  .dock-home img { width: 32px; height: 32px; }
+  .dock-clock { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media print { .dock, .window-controls { display: none; } }

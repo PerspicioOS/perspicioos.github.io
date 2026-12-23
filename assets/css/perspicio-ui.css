@@ -1,0 +1,239 @@
+/* Perspicio UI para a web.
+   Cores, raios, medidas e durações vêm de Theme.qml (perspicio-ui 0.1.2) e a paleta da marca de
+   tokens.py (perspicio-branding). Mude primeiro lá e depois aqui, para site e sistema não divergirem. */
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/noto-sans-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* Marca */
+  --deep: #06132e;
+  --intense: #0055d9;
+  --crystal: #32c5f4;
+  --ice: #f5f9ff;
+
+  /* Destaque */
+  --accent: var(--intense);
+  --accent-pressed: #0047b5;
+  --accent-text: #fff;
+
+  /* Botões de janela */
+  --window-minimize: #febc2e;
+  --window-maximize: #28c840;
+  --window-close: #ff5f57;
+
+  /* Arredondamentos */
+  --radius: 18px;
+  --radius-dialog: 20px;
+  --radius-menu: 14px;
+  --radius-item: 10px;
+
+  /* Medidas */
+  --toolbar-height: 56px;
+  --sidebar-width: 220px;
+  --sidebar-item-height: 38px;
+  --button-height: 36px;
+  --button-padding: 18px;
+  --tool-button: 34px;
+
+  /* Tipografia */
+  --font: "Noto Sans", system-ui, sans-serif;
+  --font-caption: 12px;
+  --font-small: 13px;
+  --font-body: 14px;
+  --font-large: 15px;
+  --font-title: 17px;
+  --font-header: 20px;
+
+  /* Animações */
+  --press: 80ms;
+  --fade: 150ms;
+  --panel: 160ms;
+
+  --blur: blur(28px);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --window-bg: rgb(23 26 31 / .74);
+  --sidebar-bg: rgb(255 255 255 / .05);
+  --hover: rgb(255 255 255 / .08);
+  --selected: rgb(0 85 217 / .38);
+  --border: rgb(255 255 255 / .12);
+  --field-bg: rgb(255 255 255 / .07);
+  --menu-bg: rgb(33 36 43 / .98);
+  --text: #f2f3f5;
+  --subtext: #a3a7b0;
+  --focus: var(--crystal);
+  --shadow: 0 18px 50px rgb(0 0 0 / .45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --window-bg: rgb(247 247 250 / .74);
+  --sidebar-bg: rgb(0 0 0 / .035);
+  --hover: rgb(0 0 0 / .06);
+  --selected: rgb(0 85 217 / .22);
+  --border: rgb(0 0 0 / .10);
+  --field-bg: rgb(0 0 0 / .05);
+  --menu-bg: rgb(252 252 255 / .98);
+  --text: #1c1d21;
+  /* Um pouco mais escuro que o #6B6F78 do sistema: o vidro da web fica sobre azul mais forte */
+  --subtext: #50545d;
+  --focus: var(--intense);
+  --shadow: 0 18px 50px rgb(6 19 46 / .28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --press: 0ms; --fade: 0ms; --panel: 0ms; }
+}
+
+/* Sem desfoque (ou por escolha da pessoa), o vidro passa a 95%, como no sistema */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --blur: none; }
+  :root[data-theme="dark"] { --window-bg: rgb(23 26 31 / .95); }
+  :root[data-theme="light"] { --window-bg: rgb(247 247 250 / .95); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="dark"] { --window-bg: rgb(23 26 31 / .95); }
+  :root[data-theme="light"] { --window-bg: rgb(247 247 250 / .95); }
+}
+
+/* GlassWindow */
+.window {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--window-bg);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+/* TitleBar */
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--toolbar-height);
+  padding: 0 16px 0 18px;
+}
+.titlebar-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-title);
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* WindowControls */
+.window-controls { display: flex; gap: 2px; margin-right: -5px; }
+.window-control {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.window-control::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dot);
+  opacity: .85;
+}
+.window-control:hover::before, .window-control:focus-visible::before { opacity: 1; }
+
+/* Sidebar */
+.sidebar { background: var(--sidebar-bg); }
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  height: var(--toolbar-height);
+  margin: 0;
+  padding: 0 20px;
+  font-size: var(--font-header);
+  font-weight: 600;
+}
+.sidebar-items { display: grid; gap: 2px; padding: 10px; }
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: var(--sidebar-item-height);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-item);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar-item:hover { background: var(--hover); }
+.sidebar-item[aria-selected="true"] { background: var(--selected); }
+.sidebar-item img { width: 22px; height: 22px; }
+
+/* PillButton */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-height);
+  padding: 0 var(--button-padding);
+  border: 0;
+  border-radius: calc(var(--button-height) / 2);
+  background: var(--field-bg);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pill:hover { background: var(--hover); }
+.pill-primary, .pill-primary:hover { background: var(--accent); color: var(--accent-text); }
+.pill-primary:active { background: var(--accent-pressed); }
+
+/* ToolbarButton */
+.tool-button {
+  display: grid;
+  place-items: center;
+  min-width: var(--tool-button);
+  height: var(--tool-button);
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-item);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-small);
+  cursor: pointer;
+}
+.tool-button:hover { background: var(--hover); }
+.tool-button:active { background: var(--selected); }
+
+/* GlassDialog */
+.dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-dialog);
+  background: var(--menu-bg);
+  box-shadow: var(--shadow);
+}
+
+/* FocusRing: só aparece pelo teclado */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

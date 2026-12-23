@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Perspicio OS</title>
+  <meta name="description" content="Perspicio OS: liberdade, privacidade e simplicidade.">
+  <link rel="icon" href="assets/logo/symbol.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/symbol-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/symbol-256.png">
+  <link rel="preload" href="assets/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/perspicio-ui.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/apps.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <p class="brand"><img src="assets/logo/symbol.svg" alt="" width="40" height="40">Perspicio OS</p>
+      <h1 class="headline">
+        <span data-t="headline1">Seu computador.</span>
+        <span data-t="headline2">Seus dados.</span>
+        <span data-t="headline3">Suas escolhas.</span>
+      </h1>
+      <p class="intro" data-t="intro">Um sistema operacional livre, baseado em Debian, pensado para pessoas. Simples de usar. Livre para transformar.</p>
+      <div class="actions">
+        <a class="pill pill-primary" href="#apps" data-t="get">Conheça o Perspicio OS</a>
+        <a class="pill" href="https://github.com/PerspicioOS" data-t="source">Código-fonte</a>
+      </div>
+    </section>
+
+    <section class="desk-section" id="apps">
+      <div class="window apps-window" data-window="appsTitle">
+        <div class="sidebar">
+          <h2 class="sidebar-title" data-t="appsTitle">Aplicativos</h2>
+          <div class="sidebar-items" id="app-list" role="tablist" aria-orientation="vertical"></div>
+        </div>
+        <div class="app-panel">
+          <div class="titlebar"><h3 class="titlebar-title" id="app-name"></h3></div>
+          <div class="app-body" id="app-panel" role="tabpanel">
+            <div class="app-head">
+              <img id="app-icon" alt="" width="56" height="56">
+              <p><strong id="app-kind"></strong><span id="app-text"></span></p>
+              <a class="pill" id="app-source" href="https://github.com/PerspicioOS"></a>
+            </div>
+            <figure class="app-shot" id="app-shot"></figure>
+            <noscript>Fine, Vox, PImage, PText, PMedia, PPDF, PShot, PCalc, PZip, Pulse, PStore, PConfig</noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-section" id="projeto">
+      <div class="window project-window" data-window="projectTitle">
+        <div class="titlebar"><p class="titlebar-title" data-t="projectTitle">Projeto</p></div>
+        <div class="project-body">
+          <h2 data-t="respect">Tecnologia que respeita você.</h2>
+          <dl class="settings">
+            <div class="setting"><dt data-t="privacy">Privacidade</dt><dd data-t="privacyText">Sem telemetria própria ou coleta de dados pelo projeto.</dd></div>
+            <div class="setting"><dt data-t="freedom">Liberdade</dt><dd data-t="freedomText">Aplicativos concebidos para serem substituíveis, sem comprometer a base do sistema.</dd></div>
+            <div class="setting"><dt data-t="simple">Simplicidade</dt><dd data-t="simpleText">Uma experiência limpa, intuitiva e voltada ao uso cotidiano.</dd></div>
+            <div class="setting"><dt data-t="open">Código aberto</dt><dd data-t="openText">Conhecimento compartilhado e desenvolvimento transparente.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-section" id="download">
+      <div class="dialog download-dialog">
+        <img src="assets/logo/symbol.svg" alt="" width="72" height="72">
+        <h2 data-t="downloadTitle">Em breve, no seu computador</h2>
+        <p class="version" data-t="version">Perspicio OS 0.1.1 Alpha, em validação</p>
+        <p data-t="downloadText">A ISO está em validação. O download oficial será disponibilizado após a aprovação dos testes.</p>
+        <a class="pill pill-primary" href="https://github.com/PerspicioOS/perspicio-build" data-t="follow">Acompanhar desenvolvimento</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="window site-footer">
+    <p data-t="motto">Conhecimento livre. Tecnologia para todos.</p>
+    <p class="muted" data-t="footer">Projeto independente de software livre.</p>
+  </footer>
+
+  <div class="window dock">
+    <nav aria-label="Navegação">
+      <a class="dock-item dock-home" href="#inicio" aria-label="Início"><img src="assets/logo/symbol.svg" alt="" width="26" height="26"></a>
+      <a class="dock-item" href="#apps"><img src="assets/icons/pstore.svg" alt="" width="26" height="26"><span data-t="navApps">Aplicativos</span></a>
+      <a class="dock-item" href="#projeto"><img src="assets/icons/ptext.svg" alt="" width="26" height="26"><span data-t="navProject">Projeto</span></a>
+      <a class="dock-item" href="#download"><img src="assets/icons/download.svg" alt="" width="26" height="26"><span data-t="navDownload">Download</span></a>
+    </nav>
+    <span class="dock-separator" aria-hidden="true"></span>
+    <button class="tool-button" id="language" type="button">EN</button>
+    <button class="tool-button" id="theme" type="button" aria-label="Alternar tema">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <span class="dock-clock" id="clock" aria-hidden="true"></span>
+  </div>
+</body>
+</html>
