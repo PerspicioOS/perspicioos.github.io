@@ -69,6 +69,35 @@
       </div>
     </section>
 
+    <section class="desk-section" id="comunidade">
+      <div class="window project-window" data-window="communityTitle">
+        <div class="titlebar"><p class="titlebar-title" data-t="communityTitle">Comunidade</p></div>
+        <div class="project-body">
+          <h2><span data-t="listen1">Ouvimos nossos usuários.</span> <span data-t="listen2">Não os monitoramos.</span></h2>
+          <ul class="settings channels">
+            <li class="channel">
+              <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12a2.5 2.5 0 0 1 2.5 2.5v7.5A2.5 2.5 0 0 1 18 17h-6.5L7 20.5V17H6a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 6 4.5zM8 9h8M8 12.5h5"/></svg>
+              <div><h3>WhatsApp</h3><p data-t="whatsappText">Participe, peça ajuda e envie sugestões.</p></div>
+              <a class="pill pill-primary" href="https://chat.whatsapp.com/GnD4jtokMHHLXu5ZOUPdVW" rel="noopener noreferrer" data-t="whatsappAction">Entrar na comunidade</a>
+            </li>
+            <li class="channel">
+              <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+              <div><h3>GitHub</h3><p data-t="githubText">Veja o código-fonte, contribua e relate erros na página de cada projeto.</p></div>
+              <a class="pill" href="https://github.com/PerspicioOS" rel="noopener noreferrer" data-t="githubAction">Abrir o GitHub</a>
+            </li>
+            <li class="channel">
+              <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5h13A2 2 0 0 1 20.5 7.5v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM4 7l8 6 8-6"/></svg>
+              <div><h3 data-t="email">E-mail</h3><p data-t="emailText">Contato institucional.</p></div>
+              <!-- O endereço fica em contactEmail, no começo de assets/js/site.js -->
+              <a class="pill" id="email-link" data-t="emailAction" hidden>Enviar e-mail</a>
+              <span class="channel-status" id="email-status" data-t="emailSoon">Endereço em breve</span>
+            </li>
+          </ul>
+          <p class="community-note" data-t="communityNote">A participação é voluntária. O WhatsApp é uma plataforma de terceiros, com termos e política de privacidade próprios.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="desk-section" id="download">
       <div class="dialog download-dialog">
         <img src="assets/logo/symbol.svg" alt="" width="72" height="72">
@@ -90,6 +119,7 @@
       <a class="dock-item dock-home" href="#inicio" aria-label="Início"><img src="assets/logo/symbol.svg" alt="" width="26" height="26"></a>
       <a class="dock-item" href="#apps"><img src="assets/icons/pstore.svg" alt="" width="26" height="26"><span data-t="navApps">Aplicativos</span></a>
       <a class="dock-item" href="#projeto"><img src="assets/icons/ptext.svg" alt="" width="26" height="26"><span data-t="navProject">Projeto</span></a>
+      <a class="dock-item" href="#comunidade"><img src="assets/icons/community.svg" alt="" width="26" height="26"><span data-t="navCommunity">Comunidade</span></a>
       <a class="dock-item" href="#download"><img src="assets/icons/download.svg" alt="" width="26" height="26"><span data-t="navDownload">Download</span></a>
     </nav>
     <span class="dock-separator" aria-hidden="true"></span>

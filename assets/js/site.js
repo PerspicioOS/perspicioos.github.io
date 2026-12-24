@@ -1,5 +1,8 @@
 'use strict';
 
+// E-mail institucional. Vazio, o site mostra "Endereço em breve"; preenchido, mostra o botão.
+const contactEmail = '';
+
 const root = document.documentElement;
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -16,13 +19,18 @@ const en = {
   headline1: 'Your computer.', headline2: 'Your data.', headline3: 'Your choices.',
   intro: 'A free operating system based on Debian, designed for people. Simple to use. Free to transform.',
   get: 'Discover Perspicio OS', source: 'Source code',
-  navApps: 'Apps', navProject: 'Project', navDownload: 'Download',
+  navApps: 'Apps', navProject: 'Project', navCommunity: 'Community', navDownload: 'Download',
   appsTitle: 'Apps', projectTitle: 'Project',
   respect: 'Technology that respects you.',
   privacy: 'Privacy', privacyText: 'No project-operated telemetry or data collection.',
   freedom: 'Freedom', freedomText: 'Apps designed to be replaceable without compromising the system base.',
   simple: 'Simplicity', simpleText: 'A clean, intuitive experience for everyday use.',
   open: 'Open source', openText: 'Shared knowledge and transparent development.',
+  communityTitle: 'Community', listen1: 'We listen to our users.', listen2: 'We don’t monitor them.',
+  whatsappText: 'Take part, get help and send suggestions.', whatsappAction: 'Join the community',
+  githubText: 'Browse the source code, contribute and report bugs on each project’s page.', githubAction: 'Open GitHub',
+  email: 'Email', emailText: 'Institutional contact.', emailAction: 'Send email', emailSoon: 'Address coming soon',
+  communityNote: 'Participation is voluntary. WhatsApp is a third-party platform with its own terms and privacy policy.',
   downloadTitle: 'Coming soon to your computer', version: 'Perspicio OS 0.1.1 Alpha, under validation',
   downloadText: 'The ISO is undergoing validation. Official downloads will be available after testing is approved.',
   follow: 'Follow development',
@@ -106,6 +114,15 @@ function showApp(app) {
   if (app.radius) shot.style.borderRadius = `${app.radius / width * 100}% / ${app.radius / height * 100}%`;
   shot.src = `assets/screens/${app.id}-${theme}.webp`;
   $('#app-shot').replaceChildren(shot);
+}
+
+// ---------- Comunidade ----------
+if (contactEmail) {
+  const link = $('#email-link');
+  link.href = `mailto:${contactEmail}`;
+  link.title = contactEmail;
+  link.hidden = false;
+  $('#email-status').hidden = true;
 }
 
 // ---------- Janelas ----------

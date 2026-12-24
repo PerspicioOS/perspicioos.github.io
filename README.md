@@ -24,6 +24,12 @@ Abra <http://localhost:8080>. Para publicar, envie a pasta como está; os caminh
 
 Uma mudança visual começa no Perspicio UI e depois vem para `perspicio-ui.css`.
 
+## Comunidade e e-mail
+
+Os links do WhatsApp e do GitHub ficam em `index.html`, na seção `comunidade`. O e-mail institucional ainda não foi definido: coloque o endereço em `contactEmail`, no começo de `assets/js/site.js`, e o botão "Enviar e-mail" aparece no lugar de "Endereço em breve".
+
+Os canais são links comuns: nada do WhatsApp ou do GitHub é carregado antes do clique.
+
 ## Trocar uma captura
 
 Salve o arquivo novo em `assets/screens/` com o mesmo nome e ajuste largura e altura em `apps.js`. PMedia, PPDF e PConfig têm só a captura clara, usada nos dois temas.
